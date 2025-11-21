@@ -1,0 +1,33 @@
+services:
+  php:
+    build: ./php
+    image: ${IMAGE_PHP}
+    volumes:
+      - ./php/www:/var/www/html
+    ports:
+      - ${HTTP_PORT}:80
+    environment:
+      - DB_HOST=db
+      - DB_NAME=cp
+      - DB_USER=root
+      - DB_PASSWORD=motdepasse
+      - DB_PORT=3306
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - 8081:80
+
+  db:
+    build: ./mysql
+    image: ${IMAGE_MYSQL}
+    volumes:
+      - mysql-cp-data:/var/lib/mysql
+    ports:
+      - 3306:3306
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_PASSWORD}
+
+volumes:
+  mysql-cp-data:
+  

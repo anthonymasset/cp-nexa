@@ -1,0 +1,24 @@
+services:
+  php:
+    image: anthonymasset/php-cp:8.5-apache
+    restart: unless-stopped
+    ports:
+      - 8080:80
+    environment:
+      - DB_HOST=db
+      - DB_NAME=cp
+      - DB_USER=root
+      - DB_PASSWORD=${MYSQL_PASSWORD}
+      - DB_PORT=3306
+
+  db:
+    image: anthonymasset/mysql-cp:9.5
+    restart: unless-stopped
+    volumes:
+      - mysql-cp-data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_PASSWORD}
+
+volumes:
+  mysql-cp-data:
+  
